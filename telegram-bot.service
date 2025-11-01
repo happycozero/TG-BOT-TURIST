@@ -1,0 +1,30 @@
+[Unit]
+Description=Telegram Bot - AI помощник туриста
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/telegram-bot
+Environment="PATH=/opt/telegram-bot/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="PYTHONPATH=/opt/telegram-bot/src"
+
+# Команда запуска
+ExecStart=/opt/telegram-bot/venv/bin/python /opt/telegram-bot/src/app.py
+
+# Перезапуск при сбое
+Restart=always
+RestartSec=10
+
+# Логирование
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=telegram-bot
+
+# Безопасность
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
